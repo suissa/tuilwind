@@ -181,7 +181,11 @@ tuish_spinner_tick () {
   _index=${TUISH_COMPONENT_VALUE:-0}
   _index=$(( (_index + 1) % _length ))
   tuish_actor_set "$_id" frame_index "$_index"
-  tuish_actor_set "$_id" frame "$(printf '%s' "$_frames" | cut -c "$((_index + 1))")"
+  case "$_index" in
+    0) _frame='|';; 1) _frame='/';; 2) _frame='-';; 3) _frame='\\';;
+    *) _frame='|';;
+  esac
+  tuish_actor_set "$_id" frame "$_frame"
 }
 tuish_cursor_focus () { case "$2" in 0|1) tuish_actor_set "$1" focused "$2";; *) return 2;; esac; }
 tuish_cursor_move () {
