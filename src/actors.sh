@@ -173,16 +173,16 @@ tuish_help_render () {
 tuish_spinner_start () { tuish_actor_set "$1" running 1; }
 tuish_spinner_stop () { tuish_actor_set "$1" running 0; }
 tuish_spinner_tick () {
-  local _id=$1 _frames=${2:-'|/-\\'} _index _length
+  local _id=$1 _index _length _frame
   tuish_actor_get "$_id" running || return
   test "$TUISH_ACTOR_VALUE" = 1 || return 1
   _length=4
-  _tuish_component_get_uint "$_id" frame_index || _index=0
-  _index=${TUISH_COMPONENT_VALUE:-0}
+  if _tuish_component_get_uint "$_id" frame_index; then _index=$TUISH_COMPONENT_VALUE; else _index=0; fi
+
   _index=$(( (_index + 1) % _length ))
   tuish_actor_set "$_id" frame_index "$_index"
   case "$_index" in
-    0) _frame='|';; 1) _frame='/';; 2) _frame='-';; 3) _frame='\\';;
+    3) _frame='\';;
     *) _frame='|';;
   esac
   tuish_actor_set "$_id" frame "$_frame"
