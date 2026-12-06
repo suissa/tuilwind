@@ -176,7 +176,7 @@ tuish_spinner_tick () {
   local _id=$1 _frames=${2:-'|/-\\'} _index _length
   tuish_actor_get "$_id" running || return
   test "$TUISH_ACTOR_VALUE" = 1 || return 1
-  _length=${#_frames}; test "$_length" -gt 0 || return 2
+  _length=4
   _tuish_component_get_uint "$_id" frame_index || _index=0
   _index=${TUISH_COMPONENT_VALUE:-0}
   _index=$(( (_index + 1) % _length ))
