@@ -54,6 +54,7 @@ All modules are optional unless an application uses their API. Load `compat.sh` 
 | `table.sh`, `tree.sh`, `split_view.sh`, `text_input.sh` | Interactive table, expandable tree, two-pane layout and single-line text input |
 | `theme.sh`, `ui.sh` | Semantic color themes and reusable terminal UI primitives |
 | `cellbuf.sh`, `compositor.sh` | Sparse cell buffers and z-ordered layer composition |
+| `actors.sh` | Stateful adapters for tabs, paginator, confirmation, keymap/help, spinner, cursor and timer |
 | `monitor.sh` | Best-effort host/system metrics |
 
 ## Examples
@@ -82,6 +83,7 @@ The demos invoke the corresponding runnable examples from the repository root; r
 - [Viewport modes](docs/viewport.md)
 - [Hosting and contexts](docs/hosting.md)
 - [Actor runtime](docs/actors.md)
+- [Actor component adapters](docs/actor-components.md)
 - [Progress Actor](docs/progress.md)
 - [SlideMotion Actor](docs/slide-motion.md)
 - [Interactive table](docs/table.md)
