@@ -182,7 +182,10 @@ tuish_spinner_tick () {
   _index=$(( (_index + 1) % _length ))
   tuish_actor_set "$_id" frame_index "$_index"
   case "$_index" in
-    3) _frame='\';;
+    0) _frame='|';;
+    1) _frame='/';;
+    2) _frame='-';;
+    3) _frame='\\';;
     *) _frame='|';;
   esac
   tuish_actor_set "$_id" frame "$_frame"
